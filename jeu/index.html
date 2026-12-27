@@ -1,0 +1,22 @@
+<!doctype html><html lang="fr" data-web><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resource War — Guerre de ressource</title><link rel="stylesheet" href="src/style.css"><meta name="description" content="Resource War, jeu de stratégie en temps réel, à jouer dans le navigateur."><link rel="icon" href="icone.png"></head>
+<body><div id="tourne">Tourne ton appareil à l’horizontale pour jouer.</div><canvas id="cv"></canvas><div id="ui">
+<div id="menu"><img class="bgi" src="assets/menu/fond.webp" alt=""><div class="shade"></div><div class="ver" id="ver" title="Version du jeu"></div>
+<header><div class="logo clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><h1>RESOURCE <span>WAR</span></h1><p>Guerre de ressource</p></div><button id="mute" class="sm"></button></header>
+<main>
+<section id="v-main"><nav><div class="hint"><i></i>Sélectionner une opération</div>
+<button class="big clip c1" data-go="histoire"><span><b>MODE HISTOIRE</b><small>3 campagnes de 8 missions, une par faction</small></span><em>▸</em></button>
+<button class="big clip c1" data-go="skirmish"><span><b>ESCARMOUCHE</b><small>Bataille contre l'ordinateur, de 1 à 7 adversaires</small></span><em>▸</em></button>
+<button class="big clip c4" data-go="network"><span><b>JEU EN RÉSEAU</b><small>Avec des amis grâce à un code, sans compte ni abonnement</small></span><em>▸</em></button>
+<button class="big clip c3" data-go="cartes"><span><b>CRÉATION DE CARTES</b><small>Dessiner ses cartes : sols, rivières, ponts, bases, armées</small></span><em>▸</em></button>
+<button class="big clip c2" data-go="saves"><span><b>CHARGER UNE PARTIE</b><small>Reprendre une bataille sauvegardée</small></span><em>▸</em></button>
+<button class="big clip c2" data-go="options"><span><b>OPTIONS</b><small>Musique, voix, écran, résolution, touches</small></span><em>▸</em></button>
+<button class="big clip c3" data-go="help"><span><b>COMMANDES</b><small>Souris, raccourcis clavier et règles du jeu</small></span><em>▸</em></button>
+<button class="big clip c4" id="quit"><span><b>QUITTER</b><small>Fermer le jeu</small></span><em>▸</em></button></nav>
+<aside class="panel clip"><h3>Bulletin de renseignement</h3><p>Le conflit pour le contrôle des gisements stratégiques s'intensifie. Trois factions s'affrontent sur terre, dans les airs et en mer.</p><div id="facs"></div></aside></section>
+<section id="v-skirmish" class="panel clip" hidden></section><section id="v-network" class="panel clip" hidden></section><section id="v-options" class="panel clip" hidden></section><section id="v-saves" class="panel clip" hidden></section><section id="v-cartes" class="panel clip" hidden></section><section id="v-histoire" class="panel clip" hidden></section><section id="v-help" class="panel clip" hidden></section>
+</main><footer><span>RESOURCE WAR // <b class="ver"></b></span><span style="float:right">© 2026 johnmooz's game</span></footer></div>
+<div id="load" hidden><div class="panel clip"><small>Déploiement en cours</small><h2 id="ltitle"></h2><div class="bar"><i id="lbar"></i></div><p id="lstat"></p></div></div>
+<div id="hud" hidden><aside id="side"><div id="mmw"><canvas id="mm" width="520" height="304"></canvas><div id="mmoff">RADAR HORS LIGNE<small>Construire un Centre de Commandement</small></div></div><div id="eco"><div id="cr"><svg viewBox="0 0 20 20"><path d="M10 1l5 6-5 12L5 7z" fill="#6fc0ff"/><path d="M10 1l5 6h-5z" fill="#bfe4ff"/></svg><b id="crv">0</b><small id="crc"></small></div><div id="pw" title="Énergie"><i></i><span></span></div></div><div id="tools"><button id="t-rep" title="Réparer un bâtiment (R)">Réparer</button><button id="t-sell" title="Vendre un bâtiment (V)">Vendre</button><button id="t-menu" title="Menu (Échap)">Menu</button></div><div id="tabs"></div><div id="cards"></div></aside>
+<div id="tip" class="panel" hidden></div><div id="info" class="panel" hidden></div><div id="objm" hidden></div><div id="msgs"></div><div id="sup"></div><div id="clock"></div></div>
+<div id="ed" hidden></div><div id="cine" hidden></div><div id="pause" class="modal" hidden></div><form id="chatbar" class="panel" hidden><button type="button" id="cto"></button><input id="cin" maxlength="240" autocomplete="off" aria-label="Message"><button>Envoyer</button></form></div>
+<script type="module" src="src/main.js"></script></body></html>

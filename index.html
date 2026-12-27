@@ -14,6 +14,7 @@ h1{font-size:clamp(38px,8vw,76px);line-height:1;margin:0 0 10px;letter-spacing:.
 h2{font-size:24px;margin:34px 0 12px}
 p{margin:0 0 12px;max-width:68ch}
 .dl{background:#0f172a;border:1px solid #334155;border-radius:18px;padding:22px}
+.jouer{display:block;box-sizing:border-box;text-align:center;text-decoration:none;font:700 20px system-ui,"Segoe UI",sans-serif;color:#04121f!important;background:#38bdf8;border-radius:12px;padding:16px 26px;width:100%;max-width:440px}.jouer:hover{background:#7dd3fc}
 button{font:700 20px system-ui,"Segoe UI",sans-serif;color:#fff;background:#dc2626;border:0;border-radius:12px;padding:16px 26px;cursor:pointer;width:100%;max-width:440px}
 button:hover{background:#ef4444}button:disabled{background:#475569;cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
@@ -30,9 +31,11 @@ main p a{color:#7dd3fc}</style>
 <header><div class="w"><h1>Resource War</h1><p>Construis ta base, récolte les ressources et mène l’une des trois armées à la victoire, seul contre l’ordinateur ou jusqu’à 8 en réseau.</p></div></header>
 <main class="w">
 <section class="dl">
+<a class="jouer" href="jeu/">Jouer dans le navigateur</a>
+<p class="s" style="margin:12px 0 22px">Rien à installer, environ 30 Mo à charger. Prévu pour un ordinateur avec souris et clavier, sous Chrome ou Edge ; fonctionne aussi au doigt sur une tablette récente. Tes sauvegardes restent dans ce navigateur.</p>
 <button id="b">Télécharger pour Windows (416 Mo)</button>
 <progress id="p" max="1" value="0" hidden></progress>
-<p id="m" class="s" role="status" style="margin:12px 0 0">Version 1.9.0, gratuite, pour PC Windows 64 bits. Pas de compte ni d’installation.</p>
+<p id="m" class="s" role="status" style="margin:12px 0 0">Version 1.9.0, gratuite, pour PC Windows 64 bits. Pas de compte ni d’installation. Terrain plus fin que dans le navigateur, et le jeu marche sans internet.</p>
 </section>
 <h2 id="quest">Jouer sur casque Meta Quest</h2> <p>Le même jeu, allégé, sur un grand écran dans le casque, avec les manettes. Pour Quest 2, Pro, 3 et 3S. Il se joue aussi avec un clavier et une souris Bluetooth.</p> <p><a href="https://johnmooz.github.io/apk4quest/ResourceWar_Quest.apk"><b>Télécharger l’APK pour Quest (88 Mo)</b></a>, puis suis les <a href="https://johnmooz.github.io/apk4quest/">étapes d’installation</a>.</p> <h2 id="config">Configuration pour jouer</h2>
 <div class="tb"><table class="cfg"><thead><tr><th scope="col"></th><th scope="col">Minimum</th><th scope="col">Recommandé</th></tr></thead><tbody>
