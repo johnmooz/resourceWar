@@ -79,3 +79,8 @@ h1,h2,h3,b,button,label,#hud,.t{font-family:'Chakra Petch','Segoe UI',sans-serif
 #qb{position:absolute;right:296px;bottom:12px;width:104px;display:grid;gap:5px}#qb button{width:100%;min-height:38px;padding:3px 2px;font-size:14px;line-height:1.1}#qb small{display:block;font-size:11px;opacity:.75}#qb>div{display:flex;gap:5px}#qb .on{background:var(--a);color:#221500}
 [data-web] #mute{margin-right:0}#plein{margin-right:90px}
 #tourne{display:none}@media (orientation:portrait) and (pointer:coarse){#tourne{display:grid;position:fixed;inset:0;z-index:999;place-content:center;padding:24px;text-align:center;font-size:22px;background:#05080f;color:#e6eefb}}
+/* manette */
+#curseur{position:fixed;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0008,inset 0 0 0 2px #0006;z-index:1000;pointer-events:none}#curseur::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#38bdf8}#curseur[hidden],#mbulle[hidden]{display:none}.manette *{cursor:none!important}
+.mvis{outline:3px solid #7dd3fc!important;outline-offset:1px}
+#mbulle{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:90vw;padding:12px 18px;background:#0b1424f2;border:1px solid #38bdf8;color:#e6eefb;font:600 16px 'Chakra Petch',sans-serif;z-index:1001;pointer-events:none}
+.manette #qb{display:none}
