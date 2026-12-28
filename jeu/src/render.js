@@ -1,5 +1,5 @@
 // Affichage isométrique (Canvas 2D)
-import{Q,L as LG}from'./casque.js';import {B,U,dims,EVO,EVOB,spr} from './data.js';import {TS,tuile,fige,vignette} from './cuisson.js';
+import{Q,T as TACT,L as LG}from'./casque.js';import {B,U,dims,EVO,EVOB,spr} from './data.js';import {TS,tuile,fige,vignette} from './cuisson.js';
 const hyp=Math.hypot,PI2=Math.PI*2;
 export const A={meta:null,img:{},col:new Map(),b:{}};
 // Animations des bâtiments : points projetés, écrits par tools/realiste/out.py dans assets/b/meta.json (unité : 0,75 px de jeu)
@@ -17,7 +17,7 @@ function lz(k){const i=A.img[k];if(i)return i.k?i:null;if(!A.meta[k])return null
 export async function miniPerso(m,blob){m.g=fige(m.doc);m.mini=blob?await createImageBitmap(blob):await vignette(m.g);return m}
 export async function loadMap(id){const m=await(await fetch(`assets/maps/${id}/map.json`)).json();m.mini=await load(`assets/maps/${id}/mini.webp`);return m}
 // Terrain : tuiles chargées à la volée (niveau 2 = double finesse, niveau 1 = vue éloignée)
-class Tiles{constructor(m){this.m=m;this.M=new Map();this.q=0;this.n=0;this.ts=m.g?TS:1024;this.mx=m.g?230:56;this.lim=m.g?290:70;this.par=m.g?16:8}
+class Tiles{constructor(m){this.m=m;this.M=new Map();this.q=0;this.n=0;this.ts=m.g?TS:1024;this.mx=TACT?(m.g?110:30):m.g?230:56;this.lim=m.g?290:70;this.par=m.g?16:8}
  get(lv,x,y){const k=lv+'/'+x+'_'+y;let t=this.M.get(k);if(t){t.u=this.n;if(t.old&&!t.w&&this.q<this.par)this.fetch(k,t.i);return t.i}if(this.q<this.par){this.fetch(k)}return null}
  // éditeur : le terrain a changé dans ce rectangle (pixels-monde)
  perime(g,x0,y0,x1,y1){this.m.g=g;for(const[k,t]of this.M){const[lv,p]=k.split('/'),[a,b]=p.split('_').map(Number),s=this.ts/lv;if(a*s<x1&&a*s+s>x0&&b*s<y1&&b*s+s>y0){t.old=1;if(lv=='2'&&!t.i)this.M.delete(k)}}}
@@ -40,7 +40,7 @@ function recolor(x,w,h,c,real){if(c=='neige')return neige(x,w,h);const D=x.getIm
 // arbres enneigés : le dessus clair de l'image est blanchi
 function neige(x,w,h){const D=x.getImageData(0,0,w,h),d=D.data;for(let i=0;i<d.length;i+=4){if(d[i+3]<60)continue;const l=(d[i]*.3+d[i+1]*.6+d[i+2]*.1),t=Math.max(0,Math.min(1,(l-38)/62)),k=t*t*(3-2*t)*.9*(d[i+3]/255);d[i]+=(232-d[i])*k;d[i+1]+=(239-d[i+1])*k;d[i+2]+=(248-d[i+2])*k}x.putImageData(D,0,0)}
 export const hdInfo=()=>Math.round((HD.px+colPx)/1e6);
-let colPx=0;export function tinted(k,c){const key=k+c;let q=A.col.get(key);if(q){q.u=hdT;return q}const im=A.img[spr(k)],el=elOf(k);q=document.createElement('canvas');q.width=im.width;q.height=im.height;const x=q.getContext('2d');x.drawImage(im,0,0);if(el)elem(x,q.width,q.height,el,A.meta[k]?.real);recolor(x,q.width,q.height,c,A.meta[k]?.real);q.k=k;q.c=c;q.u=hdT;A.col.set(key,q);colPx+=q.width*q.height;if(colPx>46e6){const L=[...A.col].filter(a=>a[1].u<hdT-120).sort((a,b)=>a[1].u-b[1].u);for(const[a,b]of L){colPx-=b.width*b.height;b.width=0;A.col.delete(a);if(colPx<36e6)break}}return q}
+let colPx=0;export function tinted(k,c){const key=k+c;let q=A.col.get(key);if(q){q.u=hdT;return q}const im=A.img[spr(k)],el=elOf(k);q=document.createElement('canvas');q.width=im.width;q.height=im.height;const x=q.getContext('2d');x.drawImage(im,0,0);if(el)elem(x,q.width,q.height,el,A.meta[k]?.real);recolor(x,q.width,q.height,c,A.meta[k]?.real);q.k=k;q.c=c;q.u=hdT;A.col.set(key,q);colPx+=q.width*q.height;if(colPx>(TACT?18e6:46e6)){const L=[...A.col].filter(a=>a[1].u<hdT-120).sort((a,b)=>a[1].u-b[1].u);for(const[a,b]of L){colPx-=b.width*b.height;b.width=0;A.col.delete(a);if(colPx<36e6)break}}return q}
 let FX={};function mkFx(){const mk=(s,f)=>{const c=document.createElement('canvas');c.width=c.height=s;f(c.getContext('2d'),s);return c};const rad=(st)=>(x,s)=>{const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);st.forEach(([p,c])=>g.addColorStop(p,c));x.fillStyle=g;x.fillRect(0,0,s,s)};
  FX.fire=mk(64,rad([[0,'rgba(255,255,220,1)'],[.25,'rgba(255,215,90,.95)'],[.55,'rgba(255,120,25,.7)'],[1,'rgba(160,30,0,0)']]));FX.smoke=mk(64,rad([[0,'rgba(60,56,52,.75)'],[.5,'rgba(60,56,52,.4)'],[1,'rgba(60,56,52,0)']]));FX.dust=mk(64,rad([[0,'rgba(205,175,125,.7)'],[.5,'rgba(205,175,125,.35)'],[1,'rgba(205,175,125,0)']]));FX.blue=mk(64,rad([[0,'rgba(255,255,255,1)'],[.3,'rgba(150,220,255,.9)'],[1,'rgba(40,120,255,0)']]));FX.acid=mk(64,rad([[0,'rgba(230,255,140,.95)'],[.4,'rgba(150,220,40,.7)'],[1,'rgba(70,130,0,0)']]));FX.water=mk(64,rad([[0,'rgba(255,255,255,.9)'],[.5,'rgba(190,230,245,.5)'],[1,'rgba(150,210,235,0)']]));FX.sh=mk(64,rad([[0,'rgba(0,0,0,.4)'],[.6,'rgba(0,0,0,.25)'],[1,'rgba(0,0,0,0)']]));FX.steam=mk(64,rad([[0,'rgba(236,240,244,.85)'],[.5,'rgba(222,228,234,.45)'],[1,'rgba(215,222,230,0)']]));FX.gsm=mk(64,rad([[0,'rgba(128,132,138,.85)'],[.5,'rgba(120,124,130,.45)'],[1,'rgba(110,114,120,0)']]));FX.white=mk(64,rad([[0,'rgba(255,255,255,1)'],[.5,'rgba(255,250,230,.8)'],[1,'rgba(255,240,200,0)']]))}
 export class View{
